@@ -1,0 +1,2 @@
+* Fixed [issue](https://github.com/alexbarry/AlexCalc/issues/61) with LaTeX overlapping when Android system accessibility font scaling is increased.
+* Added a setting to reduce the default LaTeX display scaling of 2.0, since it seems like it could be too large for some users when compounded with the above Android system accessibility font scaling.
