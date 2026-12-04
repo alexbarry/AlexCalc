@@ -448,16 +448,21 @@ public class FirstFragment extends Fragment {
 			outputDisplayWebview.setLayoutParams(layoutParams);
 		}
 
+		String defaultUserPrefFontScaleString = "2.0";
+		String userPrefFontScaleString = prefs.getString(getString(R.string.pref_key_display_font_scale), defaultUserPrefFontScaleString);
+		float userPrefFontScale = Float.parseFloat(userPrefFontScaleString);
+		Log.d(TAG, String.format("User's desired (AlexCalc) fontScale is %f", userPrefFontScale));
+
         WebSettings webSettings = outputDisplayWebview.getSettings();
         // this seems to keep the webview from flashing white when dark mode is enabled
         outputDisplayWebview.setBackgroundColor(Color.argb(1,0,0,0));
         webSettings.setJavaScriptEnabled(true);
-		this.calcOutputDisplayHelper = new CalcOutputDisplayHelper(outputDisplayWebview);
+		this.calcOutputDisplayHelper = new CalcOutputDisplayHelper(outputDisplayWebview, userPrefFontScale);
 
 		outputDisplayWebview.getSettings().setTextZoom(100);
 		Log.d(TAG, "Setting webview text zoom to 100 (overriding accessibility), will handle manually...");
 		float fontScale = getResources().getConfiguration().fontScale;
-		Log.d(TAG, String.format("User's desired fontScale is %f", fontScale));
+		Log.d(TAG, String.format("User's desired (a11y) fontScale is %f", fontScale));
 		calcOutputDisplayHelper.setA11yFontScale(fontScale);
 
 

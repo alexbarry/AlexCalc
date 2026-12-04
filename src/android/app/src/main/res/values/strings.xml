@@ -284,4 +284,26 @@ Terms of use: THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EX
 		<item>@string/small_input_buttons_entry_value_minimal</item>
 		<item>@string/small_input_buttons_entry_value_none</item>
 	</string-array>
+	<string name="pref_key_display_font_scale">pref_display_font_scale</string>
+	<string name="display_font_scale_pref_title">LaTeX Display font scale</string>
+	<string name="display_font_scale_entry_label_0_5">0.5 (Very small)</string>
+	<string name="display_font_scale_entry_label_1_0">1.0 (Small)</string>
+	<string name="display_font_scale_entry_label_1_5">1.5 (Small-medium)</string>
+	<string name="display_font_scale_entry_label_2_0">2.0 (Default)</string>
+	<string name="display_font_scale_entry_value_0_5">0.5</string>
+	<string name="display_font_scale_entry_value_1_0">1.0</string>
+	<string name="display_font_scale_entry_value_1_5">1.5</string>
+	<string name="display_font_scale_entry_value_2_0">2.0</string>
+	<string-array name="display_font_scale_entries_labels">
+		<item>@string/display_font_scale_entry_label_0_5</item>
+		<item>@string/display_font_scale_entry_label_1_0</item>
+		<item>@string/display_font_scale_entry_label_1_5</item>
+		<item>@string/display_font_scale_entry_label_2_0</item>
+	</string-array>
+	<string-array name="display_font_scale_entries_values">
+		<item>@string/display_font_scale_entry_value_0_5</item>
+		<item>@string/display_font_scale_entry_value_1_0</item>
+		<item>@string/display_font_scale_entry_value_1_5</item>
+		<item>@string/display_font_scale_entry_value_2_0</item>
+	</string-array>
 </resources>

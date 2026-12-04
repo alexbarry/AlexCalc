@@ -22,6 +22,11 @@
         android:summary="@string/preference_key_small_input_buttons_summary"
         android:entries="@array/small_input_buttons_entries_labels"
         android:entryValues="@array/small_input_buttons_entries_values"/>
+    <ListPreference
+        android:key="@string/pref_key_display_font_scale"
+        android:title="@string/display_font_scale_pref_title"
+        android:entries="@array/display_font_scale_entries_labels"
+        android:entryValues="@array/display_font_scale_entries_values"/>
     <PreferenceCategory android:title="@string/pref_title_debug">
     <ListPreference
         android:key="@string/preference_key_fg_override"

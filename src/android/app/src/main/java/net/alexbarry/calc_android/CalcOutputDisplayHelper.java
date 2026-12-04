@@ -1,6 +1,7 @@
 package net.alexbarry.calc_android;
 
 import android.annotation.SuppressLint;
+import android.webkit.JavascriptInterface;
 import android.os.Build;
 import android.util.Log;
 import android.webkit.WebView;
@@ -26,8 +27,20 @@ public class CalcOutputDisplayHelper {
     private OutputDisplayType outputDisplayType = OutputDisplayType.LATEX_ONLY;
     private FirstFragment.FgOverride fgOverride = FirstFragment.FgOverride.DISABLED;
 
-    public CalcOutputDisplayHelper(WebView webView) {
+    interface CalcOutputDisplayCallbacks {
+        public float getDisplayFontScale();
+
+    }
+
+    public CalcOutputDisplayHelper(WebView webView, float displayFontScale) {
         this.webView = webView;
+        webView.addJavascriptInterface(new CalcOutputDisplayCallbacks() {
+            @JavascriptInterface
+            @Override
+            public float getDisplayFontScale() {
+                return displayFontScale;
+            }
+        }, "Android");
     }
 
     private String escapeStringForJs(String str) {

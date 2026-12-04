@@ -69,7 +69,7 @@
         function generate_latex_node(tex) {
             var options = {
                 //display: true,
-                scale: 2.0,
+                //scale: 2.0,
                 //containerWidth: 400,
                 //lineWidth: 21,
             };
@@ -88,7 +88,9 @@
 		function add_latex_node_to_parent_promise(tex, arg_parent) {
 			MathJax.texReset();
 			var options = MathJax.getMetricsFor(arg_parent);
-			options.scale = 2.0;
+			const desiredScale = window.Android.getDisplayFontScale();
+			console.debug(`Setting mathjax options.scale to ${desiredScale}`);
+			options.scale = desiredScale;
 			MathJax.startup.output.clearCache();
 			return MathJax.tex2chtmlPromise(tex, options).then( (node) => {
 					arg_parent.appendChild(node);
