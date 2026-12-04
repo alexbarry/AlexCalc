@@ -1,5 +1,7 @@
 package net.alexbarry.calc_android;
 
+import android.annotation.SuppressLint;
+import android.webkit.JavascriptInterface;
 import android.os.Build;
 import android.util.Log;
 import android.webkit.WebView;
@@ -10,6 +12,7 @@ import java.util.stream.Collectors;
 public class CalcOutputDisplayHelper {
 
 
+    private float a11yfontScale = 1.0f;
 
     enum OutputDisplayType {
         LATEX_ONLY,
@@ -24,8 +27,20 @@ public class CalcOutputDisplayHelper {
     private OutputDisplayType outputDisplayType = OutputDisplayType.LATEX_ONLY;
     private FirstFragment.FgOverride fgOverride = FirstFragment.FgOverride.DISABLED;
 
-    public CalcOutputDisplayHelper(WebView webView) {
+    interface CalcOutputDisplayCallbacks {
+        public float getDisplayFontScale();
+
+    }
+
+    public CalcOutputDisplayHelper(WebView webView, float displayFontScale) {
         this.webView = webView;
+        webView.addJavascriptInterface(new CalcOutputDisplayCallbacks() {
+            @JavascriptInterface
+            @Override
+            public float getDisplayFontScale() {
+                return displayFontScale;
+            }
+        }, "Android");
     }
 
     private String escapeStringForJs(String str) {
@@ -179,6 +194,15 @@ public class CalcOutputDisplayHelper {
 
     public void setOutputDisplayType(OutputDisplayType outputDisplayType) {
         this.outputDisplayType = outputDisplayType;
+    }
+
+    public void setA11yFontScale(float fontScale) {
+        this.a11yfontScale = fontScale;
+    }
+
+    @SuppressLint("DefaultLocale")
+    public void onReady() {
+        webView.evaluateJavascript(String.format("window.setA11yFontScale(%f);", a11yfontScale), null);
     }
 
     public static String inputTokensToPlaintext(List<CalcInputHelper.InputToken> inputTokens) {

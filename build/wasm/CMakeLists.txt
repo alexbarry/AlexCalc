@@ -13,7 +13,7 @@ cmake_minimum_required(VERSION 3.12.2)
 #set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "lib")
 #set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "out")
 
-set(CMAKE_CXX_COMPILER "emcc")
+set(CMAKE_CXX_COMPILER "em++")
 
 list(APPEND EXPORTED_FUNCTIONS_WASM
      "[ \

@@ -8,6 +8,9 @@
     <!--<script id="MathJax-script" async src="node_modules/mathjax/es5/tex-svg-full.js"></script>-->
     <script src="node_modules/@babel/polyfill/dist/polyfill.min.js?features=es6"></script>
     <style>
+        :root {
+            --alexcalc-a11y-font-scale: 1;
+        }
         h1 {
             text-align:center;
         }
@@ -30,6 +33,10 @@
             background-color:#000;
             color:#888;
         }
+
+        #output_text, #input_wip_display {
+            zoom: var(--alexcalc-a11y-font-scale);
+        }
     </style>
 </head>
 <body id="calc_body">
@@ -39,6 +46,11 @@
 <p id="input_wip_display"></p>
 <script>
     console.log("js_display.html first script tag starting, setting MathJax config...");
+
+    window.setA11yFontScale = function(scale) {
+        console.log(`window.setFontScale(${scale}) called...`);
+        document.documentElement.style.setProperty('--alexcalc-a11y-font-scale', scale);
+    };
         window.MathJax = {
             chtml: {
                 displayAlign: 'left',
@@ -57,7 +69,7 @@
         function generate_latex_node(tex) {
             var options = {
                 //display: true,
-                scale: 2.0,
+                //scale: 2.0,
                 //containerWidth: 400,
                 //lineWidth: 21,
             };
@@ -76,7 +88,9 @@
 		function add_latex_node_to_parent_promise(tex, arg_parent) {
 			MathJax.texReset();
 			var options = MathJax.getMetricsFor(arg_parent);
-			options.scale = 2.0;
+			const desiredScale = window.Android.getDisplayFontScale();
+			console.debug(`Setting mathjax options.scale to ${desiredScale}`);
+			options.scale = desiredScale;
 			MathJax.startup.output.clearCache();
 			return MathJax.tex2chtmlPromise(tex, options).then( (node) => {
 					arg_parent.appendChild(node);
