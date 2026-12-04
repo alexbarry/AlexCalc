@@ -453,6 +453,14 @@ public class FirstFragment extends Fragment {
         outputDisplayWebview.setBackgroundColor(Color.argb(1,0,0,0));
         webSettings.setJavaScriptEnabled(true);
 		this.calcOutputDisplayHelper = new CalcOutputDisplayHelper(outputDisplayWebview);
+
+		outputDisplayWebview.getSettings().setTextZoom(100);
+		Log.d(TAG, "Setting webview text zoom to 100 (overriding accessibility), will handle manually...");
+		float fontScale = getResources().getConfiguration().fontScale;
+		Log.d(TAG, String.format("User's desired fontScale is %f", fontScale));
+		calcOutputDisplayHelper.setA11yFontScale(fontScale);
+
+
         //outputDisplayWebview.loadUrl("https://calc.alexbarry.net/dev");
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             // this should be the default, but just in case...
@@ -502,6 +510,7 @@ public class FirstFragment extends Fragment {
 				}
 				flushErrs();
 				calcOutputDisplayHelper.setReady();
+				calcOutputDisplayHelper.onReady();
 				calcOutputDisplayHelper.addOutputLineMsg(context.getString(R.string.small_msg_terms));
 				calcOutputDisplayHelper.checkMathjax();
 			}

@@ -1,5 +1,6 @@
 package net.alexbarry.calc_android;
 
+import android.annotation.SuppressLint;
 import android.os.Build;
 import android.util.Log;
 import android.webkit.WebView;
@@ -10,6 +11,7 @@ import java.util.stream.Collectors;
 public class CalcOutputDisplayHelper {
 
 
+    private float a11yfontScale = 1.0f;
 
     enum OutputDisplayType {
         LATEX_ONLY,
@@ -179,6 +181,15 @@ public class CalcOutputDisplayHelper {
 
     public void setOutputDisplayType(OutputDisplayType outputDisplayType) {
         this.outputDisplayType = outputDisplayType;
+    }
+
+    public void setA11yFontScale(float fontScale) {
+        this.a11yfontScale = fontScale;
+    }
+
+    @SuppressLint("DefaultLocale")
+    public void onReady() {
+        webView.evaluateJavascript(String.format("window.setA11yFontScale(%f);", a11yfontScale), null);
     }
 
     public static String inputTokensToPlaintext(List<CalcInputHelper.InputToken> inputTokens) {
