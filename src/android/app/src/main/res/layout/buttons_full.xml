@@ -17,7 +17,8 @@
         <com.google.android.material.button.MaterialButton
             android:id="@+id/button_bksp"
             style="@style/AlexCalcButtonImportant"
-            android:text="@string/bksp" />
+            android:text="@string/bksp"
+            android:contentDescription="@string/a11y_description_btn_bksp"/>
 
 
         <com.google.android.material.button.MaterialButton
@@ -33,7 +34,8 @@
             style="@style/AlexCalcButtonMeta"
             android:layout_row="1"
             android:layout_column="0"
-            android:text="@string/inv" />
+            android:text="@string/inv"
+            android:contentDescription="@string/a11y_description_btn_inv"/>
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/button_polar"
@@ -74,17 +76,20 @@
         <com.google.android.material.button.MaterialButton
             android:id="@+id/button_sin"
             style="@style/AlexCalcButtonFunc"
-            android:text="@string/sin" />
+            android:text="@string/sin"
+            android:contentDescription="@string/a11y_description_btn_sin"/>
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/button_cos"
             style="@style/AlexCalcButtonFunc"
-            android:text="@string/cos" />
+            android:text="@string/cos"
+            android:contentDescription="@string/a11y_description_btn_cos"/>
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/button_tan"
             style="@style/AlexCalcButtonFunc"
-            android:text="@string/tan" />
+            android:text="@string/tan"
+            android:contentDescription="@string/a11y_description_btn_tan"/>
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/button_pow"
@@ -186,7 +191,8 @@
         <com.google.android.material.button.MaterialButton
             android:id="@+id/button_sub"
             style="@style/AlexCalcButtonOp"
-            android:text="@string/sub" />
+            android:text="@string/sub"
+            android:contentDescription="@string/a11y_description_btn_sub"/>
 
         <!-- Row 6 -->
         <com.google.android.material.button.MaterialButton
@@ -199,7 +205,9 @@
         <com.google.android.material.button.MaterialButton
             android:id="@+id/button_neg"
             style="@style/AlexCalcButtonNum"
-            android:text="@string/neg" />
+            android:text="@string/neg"
+            android:contentDescription="@string/a11y_description_btn_neg"/>
+
 
 
         <com.google.android.material.button.MaterialButton
@@ -226,7 +234,8 @@
         <com.google.android.material.button.MaterialButton
             android:id="@+id/button_sto"
             style="@style/AlexCalcButtonOp"
-            android:text="@string/store" />
+            android:text="@string/store"
+            android:contentDescription="@string/a11y_description_btn_sto"/>
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/button_img_unit"
@@ -246,7 +255,8 @@
         <com.google.android.material.button.MaterialButton
             android:id="@+id/button_exp"
             style="@style/AlexCalcButtonNum"
-            android:text="@string/exp" />
+            android:text="@string/exp"
+            android:contentDescription="@string/a11y_description_btn_exp"/>
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/button_enter"

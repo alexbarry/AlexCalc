@@ -55,19 +55,23 @@
             android:id="@+id/unit_prefix_inc_btn"
             android:layout_height="wrap_content"
             android:layout_width="wrap_content"
-            android:text="@string/arrow_up"/>
+            android:text="@string/arrow_up"
+            android:contentDescription="@string/a11y_description_btn_unit_prefix_increase"/>
         <com.google.android.material.button.MaterialButton
             style="@style/AppTheme.ButtonThemeDefault"
             android:id="@+id/unit_base_inc_btn"
             android:layout_height="wrap_content"
             android:layout_width="wrap_content"
-            android:text="@string/arrow_up"/>
+            android:text="@string/arrow_up"
+            android:contentDescription="@string/a11y_description_btn_unit_base_inc_up"/>
         <com.google.android.material.button.MaterialButton
             style="@style/AppTheme.ButtonThemeDefault"
             android:id="@+id/unit_pow_inc_btn"
             android:layout_height="wrap_content"
             android:layout_width="wrap_content"
-            android:text="@string/arrow_up"/>
+            android:text="@string/arrow_up"
+            android:contentDescription="@string/a11y_description_btn_unit_power_increase"/>
+
     </TableRow>
 
         <TableRow
@@ -99,19 +103,23 @@
                 android:id="@+id/unit_prefix_dec_btn"
                 android:layout_height="wrap_content"
                 android:layout_width="wrap_content"
-                android:text="@string/arrow_down"/>
+                android:text="@string/arrow_down"
+                android:contentDescription="@string/a11y_description_btn_unit_prefix_decrease"/>
+
             <com.google.android.material.button.MaterialButton
                 style="@style/AppTheme.ButtonThemeDefault"
                 android:id="@+id/unit_base_dec_btn"
                 android:layout_height="wrap_content"
                 android:layout_width="wrap_content"
-                android:text="@string/arrow_down"/>
+                android:text="@string/arrow_down"
+                android:contentDescription="@string/a11y_description_btn_unit_base_inc_down"/>
             <com.google.android.material.button.MaterialButton
                 style="@style/AppTheme.ButtonThemeDefault"
                 android:id="@+id/unit_pow_dec_btn"
                 android:layout_height="wrap_content"
                 android:layout_width="wrap_content"
-                android:text="@string/arrow_down"/>
+                android:text="@string/arrow_down"
+                android:contentDescription="@string/a11y_description_btn_unit_power_decrease"/>
         </TableRow>
 
     </TableLayout>
