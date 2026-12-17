@@ -306,4 +306,23 @@ Terms of use: THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EX
 		<item>@string/display_font_scale_entry_value_1_5</item>
 		<item>@string/display_font_scale_entry_value_2_0</item>
 	</string-array>
+	<string name="toolbar_btn_more_options">More Options</string>
+	<string name="a11y_description_btn_inv">toggle inverse</string>
+	<string name="a11y_description_btn_sin">sine</string>
+	<string name="a11y_description_btn_cos">cosine</string>
+	<string name="a11y_description_btn_tan">tangent</string>
+	<string name="a11y_description_btn_neg">negative</string>
+	<string name="a11y_description_btn_sub">subtract</string>
+	<string name="a11y_description_btn_sto">store</string>
+	<string name="a11y_description_btn_exp">exponent</string>
+	<string name="a11y_description_btn_bksp">backspace</string>
+	<string name="a11y_description_btn_unit_prefix_increase">increase unit prefix</string>
+	<string name="a11y_description_btn_unit_power_increase">increase unit power</string>
+	<string name="a11y_description_unit_prefix_dropdown">unit prefix</string>
+	<string name="a11y_description_unit_base_dropdown">unit base</string>
+	<string name="a11y_description_unit_base_power">unit power</string>
+	<string name="a11y_description_btn_unit_prefix_decrease">decrease unit prefix</string>
+	<string name="a11y_description_btn_unit_base_inc_up">previous unit base</string>
+	<string name="a11y_description_btn_unit_base_inc_down">next unit base</string>
+	<string name="a11y_description_btn_unit_power_decrease">decrease unit power</string>
 </resources>

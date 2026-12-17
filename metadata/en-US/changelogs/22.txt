@@ -1,0 +1,2 @@
+* Force RTL layout, my understanding is that RTL language users would prefer math to remain LTR. (Please contact me if you have ideas for improvement!)
+* Add some screen reader (a11y) labels.
